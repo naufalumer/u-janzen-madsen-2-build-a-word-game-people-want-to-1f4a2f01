@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordweave — weave words, grow the chain</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>WORDWEAVE</h1>
+      <p class="tagline">weave words, grow the chain</p>
+    </div>
+    <div class="scorebox">
+      <span class="label">SCORE</span>
+      <span id="score" class="score">0</span>
+    </div>
+    <div class="chainbox">
+      <span class="label">CHAIN</span>
+      <span id="chain" class="chain">×1</span>
+      <span id="chain-dots" class="chain-dots" aria-label="chain progress"></span>
+    </div>
+    <div class="timerbox">
+      <span class="label">TIME</span>
+      <span id="time" class="time">1:30</span>
+      <div class="timerbar"><div id="timerfill" class="timerfill"></div></div>
+    </div>
+    <div class="topbuttons">
+      <button id="btn-howto" class="pill" type="button">How to play</button>
+      <button id="btn-mute" class="pill" type="button">Sound: on</button>
+      <button id="btn-new" class="pill" type="button">New board</button>
+    </div>
+  </header>
+
+  <section class="table">
+    <div class="board-wrap">
+      <div id="board" class="board" role="grid" aria-label="letter board"></div>
+      <svg id="threads" class="threads" aria-hidden="true"></svg>
+      <p id="preview" class="preview" aria-live="polite"><span class="preview-word">trace a word…</span></p>
+      <p id="toast" class="toast" role="status"></p>
+    </div>
+
+    <aside class="side">
+      <section class="panel found-panel">
+        <h2>Words found <span id="found-count" class="count">0</span></h2>
+        <ol id="found" class="found"></ol>
+        <p id="found-empty" class="empty">No words yet — trace your first word to start the weave.</p>
+      </section>
+      <section class="panel grand-panel">
+        <h2>Grand weaves</h2>
+        <p id="grand-empty" class="empty">Words of 6+ letters earn +25 and join the hall of fame.</p>
+        <ol id="grand" class="grand"></ol>
+      </section>
+      <section class="panel twist-panel">
+        <h2>The twist</h2>
+        <p>Found words stay <strong class="gold">woven gold</strong>. Every new word must
+        <strong>start on a gold tile</strong> — each word in a row raises the chain
+        multiplier, up to ×5. A wrong word resets it.</p>
+        <p class="legend"><span class="tile-mini wild">★</span> wild — any letter
+        <span class="tile-mini gem">◆</span> gem — word scores double
+        <span class="tile-mini knot">■</span> knot — blocked</p>
+      </section>
+    </aside>
+  </section>
+
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+
+<div id="howto" class="overlay" role="dialog" aria-label="How to play Wordweave">
+  <div class="sheet">
+    <h2>How to play</h2>
+    <p class="lede">Trace words through the letter loom. Found words stay woven —
+    and every new word must grow out of the weave.</p>
+    <ol class="rules">
+      <li><strong>Trace a word</strong> — drag across next-door letters (up, down, sideways,
+      diagonal), 3 letters or more, then let go to submit.</li>
+      <li><strong>Words weave.</strong> A real word turns its tiles gold and a golden thread
+      links them. It stays woven for the whole round.</li>
+      <li><strong>Grow the chain.</strong> Every word after the first must <em>start on a
+      gold tile</em>. Each word in a row raises the multiplier: ×1, ×2, ×3, ×4, ×5.</li>
+      <li><strong>Wrong word, chain broken.</strong> A word that is not in the dictionary, or
+      does not start on the weave, resets the chain to ×1.</li>
+      <li><strong>Grand weave.</strong> A word of 6+ letters earns +25 bonus and joins the
+      hall of fame. A <span class="tile-mini gem">◆</span> gem tile in the word doubles its points.</li>
+      <li><strong>90 seconds.</strong> Most points when the timer ends wins the round. Then weave again.</li>
+    </ol>
+    <div class="controls">
+      <span><strong>Mouse:</strong> drag across tiles, release to submit — or tap tiles one by one, then tap the traced word to submit</span>
+      <span><strong>Keyboard:</strong> type letters, Enter submits, Esc clears</span>
+      <span><strong>Wild ★:</strong> counts as any letter you need</span>
+    </div>
+    <button id="btn-play" class="big" type="button">Start weaving</button>
+  </div>
+</div>
+
+<div id="gameover" class="overlay hidden" role="dialog" aria-label="Round over">
+  <div class="sheet">
+    <h2>Time! The round is woven.</h2>
+    <p class="final-score"><span class="label">FINAL SCORE</span> <span id="final-score">0</span></p>
+    <dl class="stats">
+      <div><dt>Words found</dt><dd id="stat-words">0</dd></div>
+      <div><dt>Longest word</dt><dd id="stat-longest">—</dd></div>
+      <div><dt>Best chain</dt><dd id="stat-chain">×1</dd></div>
+      <div><dt>Grand weaves</dt><dd id="stat-grand">0</dd></div>
+    </dl>
+    <ol id="final-list" class="found"></ol>
+    <button id="btn-again" class="big" type="button">Weave again</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
